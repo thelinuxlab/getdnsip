@@ -6,8 +6,13 @@
 #include <sys/socket.h>
 #include <arpa/inet.h>
 
-int main(void) {
-	const char *hostname = "www.makeuseof.com";
+int main(int argc, char **argv) {
+
+	if (argc < 2) {
+		printf("Usage: ./gethostip example.com\n");
+		exit(1);
+	}
+	const char *hostname = argv[1];
 	const char *port = "443";
 
 	struct addrinfo hints;
